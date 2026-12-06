@@ -1,61 +1,68 @@
 # Cable-Robot-Based Sensing for a Passive Deformable Balloon
 
-**Master’s research project · Primary tool: MATLAB**  
-**Last reviewed:** 2026-11-18
+**Master’s research project · Primary modelling tool: MATLAB**  
+**Last reviewed:** 2026-12-07
 
-This project investigates whether six cable-length measurements can reconstruct the position and orientation of a passively moving balloon-like object in a stomach-inspired test frame. Each cable runs from a guide on the frame to a known attachment on the object. As the object translates and rotates, the six measured lengths change. The geometry of these connections determines which motions the system can distinguish and how strongly length errors affect the estimated pose.
+Can changes in six cable lengths reveal how a balloon-like object moves and rotates inside a stomach-inspired test frame? Each cable connects a fixed exit on the frame to a known attachment on the object. The locations of these endpoints and the way they are paired determine how strongly the measured lengths respond to translation and rotation.
 
-The first experimental milestone is six-degree-of-freedom pose measurement on a rigid reference body. An air-filled balloon pilot will then examine how cable tension, attachment movement and surface deformation affect the measurements.
+The first six-channel experiment will use a rigid reference body so that pose estimates can be compared with independent measurements. A later inflated-balloon experiment will examine the effects of attachment movement, deformation and cable tension.
 
-## Current research decision
+## Current status
 
-**Which installable six-cable configuration should be built first, and over what range of positions and orientations can it provide reliable measurements?**
-
-Earlier studies refined the rail anchors in E1 and then optimised spherical attachment points with the parent anchors and pairing fixed in E2. Four final E2 candidates passed nominal geometry checks at all 539 development poses. These results support the present shortlist. Continuous workspace coverage and physical measurement accuracy remain open.
-
-| Working candidate | Why it needs further study |
+| Workstream | Progress |
 |---|---|
-| **C4-1 E2 M — provisional primary** | Cable 2 anchor A2 lies at a frame vertex on Rail 6. Determine where the guide can be mounted and how moving its effective exit point affects sensing and clearance. |
-| **C12 E2 M — provisional backup** | Cable 6 anchor A6 is near the end of Rail 10. Check the available mounting space and the separate connector-spacing concern at spherical attachments B1 and B5. |
+| Six-cable geometry | **C4-1 with a 35 mm setback on Rail 6** is the selected geometry for prototype design. C12 is the backup. |
+| Single-cable test rig | **Rev 09 CAD is complete.** The design includes a motor-driven drum with an encoder interface, a cable guide and a lockable slider. Fabrication, assembly and calibration are pending. |
+| Six-cable mechanical design | Frame and module layout can proceed using the selected exit and attachment coordinates. Single-channel measurements will inform the choice of components to replicate. |
 
-C8-16 E2 M and C2-2 Repaired M remain available as reference configurations. The numerical results and documented limitations are recorded in the [E2 research summary](06_Research_Log/2026-11/B5_4_E2_Phase_Research_Summary.md).
+## How the six-cable configuration was selected
 
-## Route to the first experiment
+The search began with 12 frame-edge rails and 100 candidate attachment points on a spherical model. For each of 18 anchor layouts, five sets of six attachments were tested. Each set allowed 720 one-to-one pairings, giving **64,800 reference-pose trials**.
 
-| Stage | Question and decision |
-|---|---|
-| **P0.1 — Targeted configuration refinement** | For C4-1 and C12, compare the original E2 layout, anchor-only adjustment, attachment-only adjustment and joint anchor–attachment adjustment. Keep rail assignments and pairing fixed. Determine whether joint refinement offers a practical gain once the guides and connectors can be installed. |
-| **P0.2 — Workspace feasibility** | Evaluate the retained variants across the same six-dimensional position and orientation domain. Identify connected regions with adequate routing and sensing, limiting poses, and areas where evidence is still incomplete. |
-| **P0.3–P0.5 — Provisional selection and funding** | Select the provisional V1 geometry and first-test region. Prepare single-channel CAD, a preliminary bill of materials and the supervisor funding presentation. |
-| **P1–P3 — Single-channel validation** | Measure displacement error, reversal behaviour, reliable take-up tension and balloon disturbance. Use the results to select the guide and drive and finalise the six-channel mechanical design. |
-| **P4–P6 — Prototype experiments** | Assemble and calibrate the six-channel rig, validate rigid-body pose against an independent reference, and then assess attachments and deformation on an inflated balloon. |
+Of these, 670 passed the cable–sphere check. All 670 also passed the cable-pair contact and Jacobian rank checks. The pairing with the largest scaled minimum singular value was retained for each layout. The resulting 18 configurations were then evaluated across 189 core poses.
 
-**Next technical action after the documentation review:** reproduce the C4-1 and C12 E2 baselines and identify their limiting cable pairs and poses. Use the actual corner fittings, guide footprints and connector dimensions to define the allowable changes before starting the targeted search.
+Subsequent anchor and attachment refinement produced four candidates that passed nominal geometry checks at all 539 development poses. At this stage, C4-1 and C12 both passed all 24 prescribed attachment perturbations. C4-1 offered greater minimum cable separation and was selected for prototype design. To provide mounting room near the frame corner, the Cable 2 exit was moved 35 mm inward along Rail 6 and its balloon attachment was adjusted.
+
+### Selected C4-1 geometry
+
+| Model result | Value | Evaluation scope |
+|---|---:|---|
+| Worst-core scaled minimum singular value | 0.5909 | Lowest value across 189 core poses, at pose 17 |
+| Minimum cable-to-cable centreline distance | 37.25 mm | Closest of 15 cable pairs across 189 core poses, between Cables 2 and 6 at pose 172 |
+| Prescribed paths passing geometric checks | 3,213 / 3,213 | Translation, rotation and mixed paths |
+
+These results describe the nominal 35 mm geometry. Installed clearances depend on the physical cables, guides, connectors and mounting tolerances. Pose accuracy will be measured against an independent reference.
+
+## First bench experiment
+
+**Question:** When the cable end moves by a known distance, how accurately does drum rotation reproduce that displacement?
+
+The Rev 09 rig uses Cable 2 as its design reference. The slider moves along the taut cable span and locks at two independently measured positions. The encoder records drum rotation over the same move. A conversion factor obtained from separate calibration moves gives estimated cable travel.
+
+**Signed length error = encoder-estimated cable travel − measured slider displacement.**
+
+Repeated moves will quantify bias and repeatability. Payout and take-up over equal distances will show whether the error changes with direction. The measured Cable 2 errors can then be applied to the C4-1 model to predict their effect on estimated balloon position and orientation.
 
 ## Engineering baseline
 
-| Quantity | Working definition |
+| Quantity | Definition |
 |---|---|
-| Computational frame | 280 × 300 × 320 mm, with X = length, Y = width and Z = height |
-| Initial rigid surrogate | Sphere of radius 50.8266 mm, corresponding to a nominal volume of 550 mL |
-| Frame anchors | Six effective cable exit points associated with twelve frame-edge rails |
-| Body attachments | Six known points expressed in the rigid-body coordinate system |
+| Computational frame | 280 × 300 × 320 mm |
+| Rigid reference model | Sphere of radius 50.8266 mm, corresponding to a nominal volume of 550 mL |
+| Measurement geometry | Six frame exits paired with six known body attachments |
 | Estimated state | Three position and three orientation coordinates |
-| Measurement | Six cable lengths or calibrated displacements |
-| Intended operation | Passive object motion with low positive cable tension; cable-induced disturbance is an experimental quantity |
-| Numerical noise assumption | Cable-length standard deviation of 0.100 mm; hardware characterisation is pending |
-
-The frame dimensions define the engineering model. The usable sensing workspace depends on configuration, orientation, physical clearances and measurement quality. A parallel seven-/eight-cable study will examine whether additional measurements justify the associated routing and hardware complexity.
+| Intended operation | Passive object motion under low positive cable tension. Cable-induced disturbance remains to be measured. |
+| Simulation noise assumption | Cable-length standard deviation of 0.100 mm. The single-channel experiment will provide measured error data. |
 
 ## Start here
 
-| If you need to know… | Read |
+| Question | Project record |
 |---|---|
-| What is complete, what is pending, and which candidates are active? | [Current research state](CURRENT_STATE2.md) |
-| How do the configuration studies lead to prototype experiments? | [Research roadmap](08_Project_Management/Roadmap.md) |
-| What are the inputs, steps, deliverables and decision criteria for the next task? | [Prototype V1 build and validation plan](08_Project_Management/November/Prototype_V1_Build_and_Validation_Plan.md) |
-| Which conventions govern modelling, verification and research records? | [Research and collaboration rules](AGENTS2.md) |
-| Where are the calculations and completed findings? | [MATLAB simulations](03_Simulation/MATLAB/) and [research logs](06_Research_Log/) |
+| What has been verified, and what remains open? | [Current research state](CURRENT_STATE2.md) |
+| How does the single-cable test lead to six-channel and balloon experiments? | [Research roadmap](08_Project_Management/Roadmap.md) |
+| How will the Rev 09 rig be assembled, calibrated and tested? | [Prototype V1 build and validation plan](08_Project_Management/November/Prototype_V1_Build_and_Validation_Plan.md) |
+| How were the attachment-refinement candidates evaluated? | [E2 research summary](06_Research_Log/2026-11/B5_4_E2_Phase_Research_Summary.md) |
+| Which conventions govern modelling and research records? | [Research and collaboration rules](AGENTS2.md) |
 | How are weekly research presentations prepared? | [Weekly presentation template](08_Project_Management/Weekly_Presentation_Template.md) |
 
 ## Repository structure
@@ -69,4 +76,4 @@ The frame dimensions define the engineering model. The usable sensing workspace 
 | [05_My_Research](05_My_Research/) | Technical research models and design studies |
 | [06_Research_Log](06_Research_Log/) | Completed studies, numerical results and decisions |
 | [07_Resources](07_Resources/) | Supporting research resources |
-| [08_Project_Management](08_Project_Management/) | Roadmap, active plans and presentation materials |
+| [08_Project_Management](08_Project_Management/) | Roadmap, experimental plans and presentation materials |
