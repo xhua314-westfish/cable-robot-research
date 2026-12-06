@@ -1,100 +1,74 @@
 # Current Research State — Six-Cable Passive Balloon Sensing
 
-**Last reviewed:** 2026-11-18  
-**Current stage:** Pre-prototype configuration refinement and workspace feasibility analysis  
-**Primary tool:** MATLAB  
-**Working candidates:** C4-1 E2 M is the provisional primary candidate. C12 E2 M is the provisional backup. Final V1 selection is pending.
+**Last reviewed:** 2026-12-07  
+**Selected geometry for prototype design:** C4-1 with a 35 mm setback on Rail 6 for Cable 2.  
+**Backup geometry:** C12.  
+**Current experimental stage:** Single-cable bench CAD design complete. Assembly, calibration and displacement testing are pending. Detailed mechanical design of the six-cable rig is the next design task.
 
-## 1. Current research question
+## 1. Research question
 
-After accounting for physical guide and connector dimensions, which six-cable configuration provides an installable geometry and a sufficiently sensitive, interference-free operating region for the first experiments?
+How accurately can changes in six cable lengths recover the position and orientation of a passively moving balloon?
 
-Two design questions precede V1 selection:
+The current model treats the balloon as a rigid body with six fixed surface attachments. The immediate experimental question is narrower: when the end of one cable moves by a known distance, how accurately does drum rotation reproduce that displacement?
 
-1. For C4-1 and C12, does adjusting rail-anchor and spherical attachment positions together offer a useful improvement over adjusting either group alone?
-2. Across the intended six-dimensional pose domain, where does each retained configuration satisfy the geometric and sensing requirements, including between sampled poses?
+## 2. How the six-cable geometry was selected
 
-## 2. Verified progress
-
-| Stage | Evidence | Interpretation |
-|---|---|---|
-| B1–B5.3 | Established the rigid-body model, cable-length Jacobian, 189-pose historical benchmark, interference checks and twelve-rail configuration families. | Provides the common geometry and evaluation methods. |
-| B5.4 E1a/E1b | Completed anchor optimisation for the retained design branches. | Provides the parent anchor layouts used in E2. |
-| B5.4 E2 | Optimised six spherical attachment positions while holding the parent anchors and pairing fixed. | Establishes the benefit of attachment refinement conditional on the chosen anchors. |
-| E2 verification | All four final E2 candidates passed nominal geometry checks at 539/539 development poses. | Provides a reproducible sampled baseline. Physical envelopes and between-pose behaviour require further evaluation. |
-| E3 engineering audit | The audit script loads saved configurations and evaluates rail-end margins, attachment spacing, departure angles and all 15 cable pairs. | Identifies mounting and routing issues for targeted refinement. |
-| Joint optimisation | The archived plan records full E4 joint optimisation as unperformed and paused. | A targeted joint anchor–attachment study for C4-1 and C12 is proposed below. Its outcome is open. |
-
-The 539 poses have been used for development and repair. Reserve separate poses or pose cells for validation after candidate selection.
-
-## 3. Candidate baselines
-
-The reported distances below are nominal minimum **cable centreline distances** over the 539 development poses. Physical clearance also depends on cable diameter, guide geometry, connector envelopes and installation tolerances.
-
-| Candidate | Recorded E2 evidence | Current priority |
-|---|---|---|
-| **C4-1 E2 M** | 539/539 nominal geometry passes, 39.0163 mm minimum centreline distance and 24/24 prescribed one-at-a-time attachment perturbations passed. | Evaluate the installable range of Cable 2 anchor A2 on Rail 6 near the frame vertex. Determine whether moving A2 warrants compensating attachment changes. |
-| **C12 E2 M** | 539/539 nominal geometry passes, 13.5666 mm minimum centreline distance and 24/24 prescribed one-at-a-time attachment perturbations passed. | Evaluate Cable 6 anchor A6 on Rail 10 near the rail end. Check B1–B5 connector spacing separately. Moving A6 alone leaves the B1–B5 attachment distance unchanged. |
-| C8-16 E2 M | Passed nominal geometry and the prescribed attachment perturbations, with a smaller outward-angle margin. | Retain as a reserve candidate. |
-| C2-2 Repaired M | Passed nominal geometry after repair. One prescribed C6 attachment perturbation still failed. | Retain as a sensing-performance comparison. |
-
-## 4. Next design study — Targeted joint anchor–attachment refinement
-
-**Status:** Proposed for the two retained candidates. No joint result or performance gain has been established.
-
-### 4.1 Define the installable geometry
-
-Use the existing extrusion, corner hardware and proposed guide to establish the allowable rail intervals. Define each anchor by its effective cable exit point. Record measured dimensions and label provisional connector or guide dimensions explicitly.
-
-Preserve the E2 coordinates, rail IDs, attachment IDs and cable pairing for each parent. Keep rail assignments and pairing fixed during this study so that the effect of coordinate refinement can be identified.
-
-### 4.2 Compare four variants within each parent configuration
-
-| Variant | Rail-anchor coordinates | Spherical attachment coordinates | Question answered |
-|---|---|---|---|
-| **E2 baseline** | Original | Original | What performance and installation limitations do we start with? |
-| **Anchor only** | Search selected installable rail intervals | Original | How much does moving the critical anchor solve or cost? |
-| **Attachment only** | Original | Search declared surface neighbourhoods | What improvement is available at the original anchors? Reuse the recorded E2 comparison where its bounds and evaluation protocol match. |
-| **Joint** | Search the same selected rail intervals | Search the same selected surface neighbourhoods | Can coordinated changes preserve mounting clearance and improve sensing or routing beyond the single-group alternatives? |
-
-Start with C4-1 A2 and C12 A6 as the anchor variables. Select the attachment variables from the measured connector constraints or the limiting cable and pose identified in the audit. Record the reason for each choice. An attachment-only variant with an unmountable original anchor remains a comparison case and must be labelled accordingly.
-
-In the joint search, score each candidate using its updated anchors **and** attachments together. The optimiser must be able to revisit an anchor after an attachment changes. A single anchor pass followed by an attachment pass with the anchors permanently frozen reproduces the earlier sequential workflow.
-
-### 4.3 Retain candidates on engineering evidence
-
-Apply common development poses, Jacobian scaling, objective definitions and physical constraints. Declare search bounds, algorithm, seed where relevant, and evaluation budget. Record:
-
-- Rail-end mounting clearance and connector clearance.
-- Minimum cable separation, minimum departure angle, and their limiting cables and poses.
-- Worst scaled minimum singular value and predicted pose uncertainty under the stated length-noise model.
-- Sensitivity to installation perturbations and the practical cost of relocating hardware.
-
-Retain a joint variant only if its improvement justifies the added adjustment. Where sensing and clearance favour different variants, carry the relevant alternatives into workspace analysis. Full E4 search across rail assignments and cable pairings remains a separate, paused task.
-
-## 5. Workspace feasibility before V1 selection
-
-Define a common pose domain with translation bounds, orientation bounds and rotation convention. The 280 × 300 × 320 mm frame and 550 mL equivalent rigid sphere define the engineering geometry. The usable sensing workspace must be determined for each configuration.
-
-1. **Screen the domain.** Check containment, cable departure, all 15 cable pairs, connector and frame interference, Jacobian rank and sensing quality.
-2. **Inspect between samples.** Refine regions near clearance limits, orientation extremes and poor sensing. Apply conservative continuous bounds where available and identify the criteria those bounds cover.
-3. **Map the operating region.** Distinguish positions feasible at some orientations from positions feasible throughout the required orientation range. Identify the connected region reachable from the intended starting pose.
-4. **Report evidence strength.** Mark verified regions, sampled regions, known failures and unresolved regions. Preserve limiting pose coordinates, orientation, cable IDs and failure reasons.
-5. **Select V1.** Compare C4-1 and C12 under identical conditions, including the simplest acceptable variant from each family. Record the selected geometry, supported operating region, remaining uncertainties and reason for retaining the backup.
-
-The assumed 0.100 mm cable-length standard deviation supports simulation comparisons. Hardware accuracy and allowable balloon disturbance remain experimental quantities.
-
-## 6. Transition to experiments
-
-| Step | Decision or output |
+| Stage | Method and result |
 |---|---|
-| Physical dimension check | Measure the guide, corner and connector envelopes needed to constrain the numerical design. This can proceed during refinement. |
-| Targeted refinement and workspace comparison | Select the V1 geometry and initial operating region. |
-| Single-cable module | Measure displacement error, reversal behaviour, reliable take-up tension and balloon-side disturbance. Use the data to select motor and guide hardware. |
-| Six-channel rigid-body validation | Calibrate the installed geometry and length offsets. Measure pose errors against an independent reference. |
-| Inflated-balloon experiments | Quantify attachment movement, deformation and motion disturbance. Use measured failure mechanisms to improve the rig and sensing model. |
+| Define candidate locations | Restrict frame anchors to the 12 edges of a 280 × 300 × 320 mm frame. Sample five positions per rail. Generate 100 candidate attachment points on the spherical balloon model using Fibonacci sampling. |
+| Generate layouts and pairings | Form 18 anchor layouts from three families. For each layout, generate five sets of six distinct attachments and evaluate all 720 one-to-one pairings per set. |
+| Screen at the reference pose | Of 64,800 trials, 670 passed the cable–sphere check. All 670 also passed the cable-pair contact and Jacobian rank checks. Retain the pairing with the largest scaled minimum singular value for each anchor layout. |
+| Evaluate motion and refine candidates | Evaluate the 18 retained configurations across 189 core poses. Subsequent E1a/E1b work refined anchor choices; E2 refined spherical attachment locations for selected candidates. |
+| Select the prototype branch | Four refined candidates passed nominal geometry checks at all 539 development poses. C4-1 and C12 also passed all 24 prescribed one-at-a-time attachment perturbations. C4-1 provided the larger minimum cable-to-cable centreline distance and was selected for prototype design. C12 remains the backup. |
 
-**Immediate next action:** Establish the installable intervals for C4-1 A2 and C12 A6, extract the limiting attachment and cable pairs from the audit, and define the four comparison variants before starting the targeted search.
+## 3. Selected C4-1 geometry and verified results
+
+The C4-1 E2 parent placed the Cable 2 exit near a frame corner. In the selected design, A2 moves 35 mm inward along Rail 6, from `[140, 150, -160]` to `[105, 150, -160]` mm. The corresponding surface attachment B2 was also adjusted. The 35 mm setback provides more mounting room than the 20 mm option, with a difference of approximately 0.000004 in worst-core scaled minimum singular value.
+
+| Geometry and evaluation set | Metric | Result |
+|---|---|---:|
+| C4-1 E2 parent, 539 development poses | Minimum cable-to-cable centreline distance | 39.0163 mm |
+| C12 E2 backup, 539 development poses | Minimum cable-to-cable centreline distance | 13.5666 mm |
+| Selected C4-1, 35 mm setback, 189 core poses | Worst-core scaled minimum singular value | 0.590865 at pose 17 |
+| Selected C4-1, 35 mm setback, 189 core poses | Minimum cable-to-cable centreline distance | 37.2546 mm at pose 172, Cables 2 and 6 |
+| Selected C4-1, 35 mm setback, prescribed paths | Paths passing the reported geometric checks | 3,213 / 3,213 |
+
+The path set comprises 378 translation paths, 567 rotation paths and 2,268 mixed paths. Centreline distances describe ideal straight cable segments. Installed clearance also depends on cable diameter, guide and connector dimensions, and mounting tolerances.
+
+The 539 poses were used during development and repair. Independent pose measurements will be needed to establish prototype accuracy.
+
+## 4. Single-cable bench design
+
+**Current CAD reference:** `Cable_Winding_Rig_09.stp` (STEP AP214).  
+**First test channel:** Cable 2 of the selected C4-1 geometry.
+
+| Module | Role in the measurement |
+|---|---|
+| A — Motor, drum and encoder | Wind or pay out the cable and measure drum rotation. |
+| B — Cable guide | Define the cable exit point and the start of the straight measurement span. |
+| C — Lockable slider | Hold the cable end at two independently measured positions. |
+
+For each move, record the slider positions `x1`, `x2` and the corresponding drum angles `θ1`, `θ2`. Keep the span taut and align slider travel with the cable. Define payout as positive.
+
+- Reference displacement: `Δx = x2 − x1`
+- Encoder-estimated cable travel: `ΔL = k × (θ2 − θ1)`
+- Signed measurement error: `e = ΔL − Δx`
+
+Calibrate `k` on a separate set of moves. Use cumulative angle for travel spanning more than one drum revolution. The 0.100 mm cable-length standard deviation used in simulation remains an assumption pending bench measurements.
+
+## 5. Immediate next steps
+
+1. **Build the single-cable rig.** Fabricate and assemble the Rev 09 components. Check drum retention, encoder coupling, guide alignment and slider locking.
+2. **Measure single-channel performance.** Calibrate the angle-to-travel factor, then use independent test moves to measure signed error, repeatability and payout/take-up differences.
+3. **Start six-cable mechanical design.** Use the selected C4-1 exit and attachment coordinates as design inputs. Check physical guide locations, mounting access, connector envelopes and routing for all six channels.
+4. **Connect the bench result to the model.** Apply measured Cable 2 errors to the C4-1 pose estimator. Report predicted position error in millimetres and orientation error in degrees.
+5. **Validate the assembled system.** Compare six-channel rigid-body pose estimates against an independent reference before investigating deformation of an inflated balloon.
+
+## 6. Open research items
+
+- Agree on target position and orientation accuracy, then determine the allowable cable-length error for C4-1.
+- Establish the usable workspace with installed hardware and evaluate how cable tension disturbs the passive target.
+- The selected Cable 2 redesign includes changes to both A2 and B2. A controlled comparison of baseline, anchor-only, attachment-only and jointly optimised variants remains open. Full E4 optimisation across rail assignments and pairings remains paused.
 
 ## Project records
 
