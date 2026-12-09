@@ -170,4 +170,9 @@ run_id,t_s,encoder_raw,angle_unwrapped_rad,load_raw,tension_N,x_ref_mm,dL_ref_mm
 
 图 4 需要移动台能平稳往返，卷筒也能随动收放。若实物目前只能靠螺栓锁定滑块位置，可以先完成前 3 张图。首次电动收绳前，按大纲给 100 g 传感器设置留有动态余量的停机张力。
 
+具体做法可以参考如下：
+
+<img width="1395" height="477" alt="image" src="https://github.com/user-attachments/assets/cc8973ed-ed5c-47e9-b6f3-bad1287f07c5" />
+
+
 ---
