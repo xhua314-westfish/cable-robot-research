@@ -128,3 +128,46 @@ run_id,t_s,encoder_raw,angle_unwrapped_rad,load_raw,tension_N,x_ref_mm,dL_ref_mm
 - [SparkFun TAL221 100 g / SEN-14727 产品说明](https://www.sparkfun.com/mini-load-cell-100g-straight-bar-tal221.html)
 - [TAL221 厂家数据表](https://cdn.sparkfun.com/assets/9/9/a/f/3/TAL221.pdf)
 - [Open-Source Digitally Replicable Lab-Grade Scales](https://doi.org/10.3390/instruments4030018)。供称重通道静态标定与重复性测试参考。
+
+
+---
+
+试验示意图
+
+试验1
+
+<img width="1280" height="800" alt="image" src="https://github.com/user-attachments/assets/c68ab1c6-881f-47ee-bfc5-e0f5a8e17dd4" />
+
+左图做张力标定。把参考测力计串在耳板与拉力端之间，沿实际绳向缓慢拉，同时记录参考测力计和 TAL221 的读数。右图做测长标定。用独立标尺量耳板实际移动了多少，再看卷筒转了多少。两项操作分开做。
+
+---
+
+试验2
+
+<img width="1280" height="800" alt="image" src="https://github.com/user-attachments/assets/b99f0407-603c-4539-b7c0-457fabefa830" />
+
+这就是你在 CAD 图上标出的试验。把 \(d\) 定义为耳板绳孔中心到末级导轮出绳切点的直线距离。锁住滑块底座，量好 \(d\)，缓慢收绳，待张力稳定后记录读数。然后保持滑块位置，稍微增加收绳量，再读一次，同时复核 \(d\)。
+
+这里值得观察的是：滑块在同一个位置，绳子也都看起来绷直，两次张力仍可能不同。 所以记录表里要同时写下 \(d\)、卷筒预载设置和实测张力。图 2 能回答“这个工况下绳子拉了多大力”；要知道“这么大的力够不够准确测长”，接着做图 3。
+
+---
+
+试验3
+
+<img width="1280" height="800" alt="image" src="https://github.com/user-attachments/assets/d7214da3-3726-49f8-8ff2-a6931c9c781c" />
+
+每个张力档都走一遍 0 → 10 → 20 → 10 → 0 mm。两个 10 mm 特别值得比较：第一次是放绳到达，第二次是收绳返回。独立标尺显示同一位置时，比较两次编码器结果，就能看到收、放方向对测量的影响。五次往返后，再比较不同张力档，找出满足你测长误差要求的最低已测张力区间。
+
+图中假设耳板沿自由绳段方向移动。 上台架前先从俯视方向核对导轨与绳路。如果两者斜交，滑块走 10 mm 时，自由绳段的长度变化会不同；此时应按实际绳路计算参考长度，或把移动方向调到与绳段平行。
+
+---
+
+试验4
+
+<img width="1280" height="800" alt="image" src="https://github.com/user-attachments/assets/d1c55e6f-e364-4c6c-94f4-e89560dfa8a3" />
+
+用手推移动台来模拟气球连接点，被测的是卷筒对这个外部运动的响应。最值得拍清楚的是由远离导轮改为靠近导轮的瞬间：耳板已经向回走时，卷筒何时开始收绳？这段时间里张力有没有下降，绳子有没有出现可见松弛？把视频中的耳板位置、编码器位移和张力按时间对齐，就能回答这三个问题。
+
+图 4 需要移动台能平稳往返，卷筒也能随动收放。若实物目前只能靠螺栓锁定滑块位置，可以先完成前 3 张图。首次电动收绳前，按大纲给 100 g 传感器设置留有动态余量的停机张力。
+
+---
